@@ -10,7 +10,7 @@ where
 
 -- Bit: O = 0, I = 1. O < I olduğundan türetilen Ord, listeleri sözlük sırasında karşılaştırır.
 data Bit = O | I
-  deriving (Eq, Ord, Enum, Bounded, Show)
+  deriving (Eq, Ord, Show)
 
 type BinSeq = [Bit]
 
