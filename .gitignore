@@ -1,0 +1,6 @@
+*.o
+*.hi
+*.exe
+rapor.aux
+rapor.log
+rapor.out

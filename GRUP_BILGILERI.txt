@@ -1,0 +1,11 @@
+FONKSIYONEL PROGRAMLAMA DONEM PROJESI - GRUP BILGILERI
+
+Proje basligi : Kisitli Ikili Dizi Sayma
+Ders sorumlusu: Dr. Ogr. Uyesi Muhammed Milani
+Proje turu    : Bireysel
+
+Ad Soyad      : Yavuz Taha Tulumbaci
+Ogrenci No    : 2411502008
+Katkisi       : Problemin tanımı ve araştırılması.
+                Problemin olası birden çok çözümün bulunması ve kontrol edilmesi.
+                Bulunan çözümlerin teste tabi tutulması.
