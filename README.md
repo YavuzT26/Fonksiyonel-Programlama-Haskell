@@ -46,7 +46,8 @@ Projeyi çalıştırmak için GHC (derleyici), GHCi (etkileşimli yorumlayıcı)
   } catch {
     Write-Error $_
   }
-```
+  ```
+
 - **Linux / macOS:**
   ```bash
   curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
@@ -67,25 +68,18 @@ ghci --version
 runghc --version
 ```
 
-Sürüm numaraları yazılıyorsa kurulum tamamdır. Proje GHC 8.x ve sonrasıyla uyumlu olacak şekilde yalnızca `base` kütüphanesini kullanır.
+Sürüm numaraları yazılıyorsa kurulum tamamdır. Proje yalnızca GHC ile gelen `base` kütüphanesini kullanır.
 
 ## Çalıştırma (GHC / GHCi)
 
-Komutlar `Main.hs` dosyasının bulunduğu proje klasöründen çalıştırılmalıdır. Depo kökünden
-PowerShell kullanıyorsanız önce proje klasörüne geçin:
-
-```powershell
-Set-Location .\FP_Proje_YavuzTahaTulumbaci
-```
-
-Bu klasörde çalıştırma:
+Komutlar `Main.hs` dosyasının bulunduğu klasörden (depo kökü) çalıştırılmalıdır.
 
 ```bash
 # Hızlı çalıştırma (yorumlayıcı ile)
 runghc Main.hs            # demo: n = 3, 5, 8 örnekleri, sayım tablosu, n = 50 ve 100
 runghc Main.hs 6          # n = 6 için dizileri listele ve say
 runghc Main.hs 30         # n > 25 ise yalnızca sayım yapılır
-runghc Main.hs bench       # yöntemlerin CPU süresi karşılaştırması
+runghc Main.hs bench      # yöntemlerin CPU süresi karşılaştırması
 runghc Tests.hs           # otomatik testler (çıkış kodu 0 = hepsi geçti)
 ```
 
@@ -120,7 +114,7 @@ ghci> countDP 100
 ghci> countBinomial 10
 144
 ghci> generateNaive 12 == generateState 12
-True  
+True
 ```
 
 ## Yöntemler
@@ -135,5 +129,7 @@ listesi), `countDP` (O(n) zaman, O(1) bellek), `countBinomial` (Σ C(n−k+1, k)
 Sayım sonucu: a(n) = F(n+2) → 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, …
 
 ## Not
+
+`bench` çıktısında `sure=0 us` görülmesi, işlemin ölçüm çözünürlüğünden (Windows'ta yaklaşık 15 ms) hızlı olduğu anlamına gelir.
 
 Çıktı metinleri, Windows konsolunda karakter sorunu çıkmaması için bilerek ASCII yazılmıştır.

@@ -97,8 +97,12 @@ runSingle n
 
 runBenchmarks :: IO ()
 runBenchmarks = do
+  putStrLn "Not: Windows'ta zaman olcer cozunurlugu yaklasik 15 ms'dir."
+  putStrLn "     'sure=0 us' ifadesi 'bu islem 15 ms'den hizli' demektir."
+  putStrLn ""
   putStrLn "--- Uretim yontemleri (n uzunluklu dizileri uretip say) ---"
   mapM_ benchGeneration [12, 16, 20]
+  mapM_ benchGenerationLarge [22, 24]
   putStrLn ""
 
   putStrLn "--- Sayim yontemleri (dizi uretmeden) ---"
@@ -106,8 +110,7 @@ runBenchmarks = do
   putStrLn ""
 
   putStrLn "--- Buyuk n: yalnizca ustel olmayan sayim yontemleri ---"
-  measureCPU "countFib      n=2000" (countFib 2000)
-  measureCPU "countDP       n=2000" (countDP 2000)
+  mapM_ benchLargeCounting [2000, 20000]
   measureCPU "countBinomial n=2000" (countBinomial 2000)
 
 benchGeneration :: Int -> IO ()
@@ -115,6 +118,17 @@ benchGeneration n = do
   measureCPU ("generateNaive  n=" ++ show n) (toInteger (length (generateNaive n)))
   measureCPU ("generateRec    n=" ++ show n) (toInteger (length (generateRec n)))
   measureCPU ("generateState  n=" ++ show n) (toInteger (length (generateState n)))
+
+-- | Naif yontem bu boyutlarda cok yavas oldugu icin yalnizca ikisi olculur.
+benchGenerationLarge :: Int -> IO ()
+benchGenerationLarge n = do
+  measureCPU ("generateRec    n=" ++ show n) (toInteger (length (generateRec n)))
+  measureCPU ("generateState  n=" ++ show n) (toInteger (length (generateState n)))
+
+benchLargeCounting :: Int -> IO ()
+benchLargeCounting n = do
+  measureCPU ("countFib      n=" ++ show n) (countFib n)
+  measureCPU ("countDP       n=" ++ show n) (countDP n)
 
 benchCounting :: Int -> IO ()
 benchCounting n = do
